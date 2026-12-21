@@ -32,6 +32,6 @@ export function formatDate(value: string) {
 
 export const STATUS_LABELS = {
   shipped: "Shipped",
-  "in-progress": "In progress",
+  "in-progress": "In development",
   archived: "Archived",
 } as const;

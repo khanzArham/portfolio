@@ -15,10 +15,15 @@ export const metadata = pageMetadata({
 });
 
 const MAX_FEATURED = 3;
+const featuredRank = (featured?: boolean | number) =>
+  typeof featured === "number" ? featured : Number.MAX_SAFE_INTEGER;
 
 export default function HomePage() {
   const dossiers = getDossiers();
-  const featured = dossiers.filter((d) => d.featured).slice(0, MAX_FEATURED);
+  const featured = dossiers
+    .filter((d) => d.featured)
+    .sort((a, b) => featuredRank(a.featured) - featuredRank(b.featured))
+    .slice(0, MAX_FEATURED);
 
   return (
     <div className="flex flex-col gap-16">
@@ -38,7 +43,7 @@ export default function HomePage() {
         >
           {site.owner}
         </h1>
-        <p className="max-w-prose text-xl leading-8">{site.positioning}</p>
+        <p className="max-w-prose text-xl leading-8">{site.heroDescription}</p>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/projects"
@@ -64,15 +69,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <JourneyMap
-        stations={buildJourney({
-          education: getEducation(),
-          experience: getExperience(),
-          dossiers: dossiers.map(toSummary),
-          inProgress: projectsInProgress,
-        })}
-      />
-
       {featured.length > 0 && (
         <section
           aria-labelledby="featured-title"
@@ -83,7 +79,7 @@ export default function HomePage() {
               id="featured-title"
               className="reveal-left font-display text-2xl font-semibold"
             >
-              Featured dossiers
+              Featured Work
             </h2>
             <Link
               href="/projects"
@@ -101,12 +97,21 @@ export default function HomePage() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((d) => (
               <li key={d.slug}>
-                <DossierCard dossier={toSummary(d)} />
+                <DossierCard dossier={toSummary(d)} featured links={d.links} />
               </li>
             ))}
           </ul>
         </section>
       )}
+
+      <JourneyMap
+        stations={buildJourney({
+          education: getEducation(),
+          experience: getExperience(),
+          dossiers: dossiers.map(toSummary),
+          inProgress: projectsInProgress,
+        })}
+      />
     </div>
   );
 }

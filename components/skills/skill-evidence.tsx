@@ -11,7 +11,12 @@ export type SkillGroup = {
    * Each skill with the slugs of the dossiers that used it, and the roles
    * ("Role, Organization") that used it.
    */
-  skills: { name: string; dossiers: string[]; roles: string[] }[];
+  skills: {
+    name: string;
+    dossiers: string[];
+    plannedDossiers?: string[];
+    roles: string[];
+  }[];
 };
 
 // Category names have spaces and "&", which break id references.
@@ -76,33 +81,26 @@ export function SkillEvidence({
     .flatMap((g) => g.skills)
     .find((s) => s.name === selected);
   const used = new Set(skill?.dossiers ?? []);
+  const planned = new Set(skill?.plannedDossiers ?? []);
   const roles = skill?.roles ?? [];
-  // A project still in progress only plans to use the skill.
-  const titles = (planned: boolean) =>
-    dossiers
-      .filter(
-        (d) => used.has(d.slug) && (d.status === "in-progress") === planned,
-      )
-      .map((d) => d.title);
-  const usedTitles = titles(false);
-  const plannedTitles = titles(true);
+  const usedDossiers = dossiers.filter((d) => used.has(d.slug));
+  const plannedDossiers = dossiers.filter(
+    (d) => planned.has(d.slug) && !used.has(d.slug),
+  );
   // With a skill chosen: only the work that used it, then the work that
   // plans to. With none: the newest case file (dossiers come newest first).
   const shown = selected
-    ? [
-        ...dossiers.filter(
-          (d) => used.has(d.slug) && d.status !== "in-progress",
-        ),
-        ...dossiers.filter(
-          (d) => used.has(d.slug) && d.status === "in-progress",
-        ),
-      ]
+    ? [...usedDossiers, ...plannedDossiers]
     : dossiers.slice(0, 1);
 
-  const sources = [...usedTitles, ...roles.map((r) => `the ${r} role`)];
+  const sources = [
+    ...usedDossiers.map((d) => d.title),
+    ...roles.map((r) => `the ${r} role`),
+  ];
   const parts = [
     sources.length && `was used in ${list(sources)}`,
-    plannedTitles.length && `is planned for ${list(plannedTitles)}`,
+    plannedDossiers.length &&
+      `is planned for ${list(plannedDossiers.map((d) => d.title))}`,
   ].filter(Boolean);
   const summary = !selected
     ? "Choose a skill to see the work that used it. Latest case file:"
@@ -199,7 +197,8 @@ export function SkillEvidence({
         )}
         <ul className="flex flex-col gap-4">
           {shown.map((dossier) => {
-            const highlighted = used.has(dossier.slug);
+            const wasUsed = used.has(dossier.slug);
+            const highlighted = wasUsed || planned.has(dossier.slug);
             return (
               <li
                 key={dossier.slug}
@@ -208,8 +207,7 @@ export function SkillEvidence({
               >
                 {highlighted && (
                   <span className="self-start rounded-sm bg-accent px-2 py-0.5 font-mono text-xs text-on-accent">
-                    {dossier.status === "in-progress" ? "Planned:" : "Uses"}{" "}
-                    {selected}
+                    {wasUsed ? "Uses" : "Planned:"} {selected}
                   </span>
                 )}
                 <DossierCard dossier={dossier} />

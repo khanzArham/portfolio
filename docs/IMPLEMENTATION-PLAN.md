@@ -245,7 +245,7 @@
 
 ## Step 15: First full case file
 
-> **Changed 2026-10-29:** RoadGuard was removed as the first case file because it is not the owner's project. **Decided 2026-10-30:** CareerSyncAI is the first case file (open question 6). It has no evaluation yet, so Part A builds one in its repo.
+> **Changed 2026-10-29:** RoadGuard was removed as the first case file because it is not the owner's project. **Decided 2026-10-30:** The plan called for CareerSyncAI as the first full case file, with a résumé parser evaluation. The [current dossier](../content/projects/careersyncai.mdx) records a local mock-based workflow test. Live Gemini API calls remain unverified.
 
 **Goal:** One complete dossier with real evaluation data. This validates the whole template.
 
@@ -310,7 +310,7 @@
 **Goal:** Full content for the MVP project set.
 
 **Work:**
-- CareerSyncAI (FYP), including survey and interview evidence if you can share it.
+- [CareerSyncAI (final-year team project)](../content/projects/careersyncai.mdx), including the candidate pipeline and its local mock-based test.
 - Order Tracker app.
 - Behance entries as link-only items under the design tag. Do not invent case studies.
 

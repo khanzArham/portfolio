@@ -2,7 +2,7 @@ import type { z } from "zod";
 import { education } from "@/content/education";
 import { experience } from "@/content/experience";
 import { skills } from "@/content/skills";
-import type { Dossier } from "@/lib/content/dossiers";
+import { getDossierStacks, type Dossier } from "@/lib/content/dossiers";
 import { ContentError, formatIssues } from "@/lib/content/errors";
 import {
   educationSchema,
@@ -77,14 +77,19 @@ function shownBy(skillList: Skill[]): Map<string, Set<string>> {
 export function skillEvidence(
   skillList: Skill[],
   dossiers: Dossier[],
+  use: "used" | "planned" = "used",
 ): Map<string, string[]> {
   const shown = shownBy(skillList);
+  const stacks = dossiers.map((d) => ({
+    slug: d.slug,
+    stack: getDossierStacks(d)[use],
+  }));
   return new Map(
     skillList.map((skill) => {
       const names = shown.get(key(skill.name))!;
       return [
         skill.name,
-        dossiers
+        stacks
           .filter((d) => d.stack.some((item) => names.has(key(item))))
           .map((d) => d.slug),
       ];
@@ -125,11 +130,11 @@ export function checkSkillCoverage(
   const known = new Set(skillList.map((s) => key(s.name)));
   const errors = [
     ...dossiers.flatMap((d) =>
-      d.stack
+      [...d.stack, ...(d.plannedStack ?? [])]
         .filter((item) => !known.has(key(item)))
         .map(
           (item) =>
-            `content/projects/${d.slug}.mdx › stack: "${item}" is not in content/skills.ts`,
+            `content/projects/${d.slug}.mdx › ${d.stack.includes(item) ? "stack" : "plannedStack"}: "${item}" is not in content/skills.ts`,
         ),
     ),
     ...experience.flatMap((e) =>
@@ -152,8 +157,12 @@ export function checkSkillCoverage(
     ),
   );
   const roles = roleEvidence(skillList, experience);
+  const plans = skillEvidence(skillList, dossiers, "planned");
   const warnings = [...skillEvidence(skillList, dossiers)]
-    .filter(([name, slugs]) => !slugs.length && !roles.get(name)?.length)
+    .filter(
+      ([name, slugs]) =>
+        !slugs.length && !plans.get(name)?.length && !roles.get(name)?.length,
+    )
     .map(
       ([name]) =>
         `content/skills.ts: "${name}" has no evidence yet (no public dossier or role uses it)`,

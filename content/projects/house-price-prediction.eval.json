@@ -1,0 +1,44 @@
+{
+  "summary": "The NumPy neural network achieved R² 0.878 and MAE of USD 17,759. The nominal 80% estimate band, derived from validation errors, covered 80.3% of held-out homes.",
+  "metrics": [
+    {
+      "name": "R²",
+      "value": 0.878,
+      "baseline": 0
+    },
+    {
+      "name": "Mean absolute error",
+      "value": 17759,
+      "baseline": 56028,
+      "unit": "USD"
+    },
+    {
+      "name": "Estimate-band coverage",
+      "value": 80.3,
+      "unit": "%"
+    }
+  ],
+  "charts": [
+    {
+      "type": "metric-table",
+      "columns": [
+        "Actual sale price",
+        "Held-out homes",
+        "Mean signed error (%)"
+      ],
+      "rows": [
+        ["Below USD 100,000", 26, 23.3],
+        ["USD 100,000–140,000", 81, -0.1],
+        ["USD 140,000–190,000", 96, 1.7],
+        ["USD 190,000–250,000", 53, -2.1],
+        ["Above USD 250,000", 33, -2.9]
+      ],
+      "caption": "Neural-network error by actual sale price. Positive values indicate overestimation."
+    }
+  ],
+  "testSet": "289 held-out Ames, Iowa homes from historical sales in 2006–2010. The baseline is the average-price model.",
+  "reproducible": {
+    "repo": "https://github.com/khanzArham/house-price-ai#results-test-set-289-houses",
+    "notebook": "https://github.com/khanzArham/house-price-ai/blob/main/notebooks/03_error_analysis.ipynb"
+  }
+}

@@ -75,8 +75,7 @@ export function parseDossier(input: DossierInput): {
   const parsedBody = parseSections(body);
   errors.push(...parsedBody.errors.map((e) => `${file} › body: ${e}`));
 
-  // A project still in progress (e.g. in design) has no real failures or
-  // evaluation yet; both become required once its status moves on.
+  // In-progress projects may omit the failure log and formal evaluation.
   const inProgress =
     frontmatter.success && frontmatter.data.status === "in-progress";
 
@@ -240,6 +239,13 @@ export function getDossier(slug: string): Dossier | undefined {
   return getDossiers().find((d) => d.slug === slug);
 }
 
+/** Older in-progress dossiers used stack for their plans. */
+export function getDossierStacks(dossier: Dossier) {
+  return dossier.status === "in-progress" && !dossier.plannedStack
+    ? { used: [], planned: dossier.stack }
+    : { used: dossier.stack, planned: dossier.plannedStack ?? [] };
+}
+
 /** The fields cards and the client-side filter need; no section text. */
 export type DossierSummary = Pick<
   Dossier,
@@ -252,7 +258,7 @@ export type DossierSummary = Pick<
   | "tags"
   | "stack"
 > & {
-  roleType: Dossier["role"]["type"];
+  roleType?: NonNullable<Dossier["role"]>["type"];
   /** Title of the first failure log entry: the problem the work solved. */
   challenge?: string;
 };
@@ -269,7 +275,7 @@ export function toSummary(d: Dossier): DossierSummary {
     period,
     tags,
     stack,
-    roleType: d.role.type,
+    roleType: d.role?.type,
     ...(challenge && { challenge }),
   };
 }

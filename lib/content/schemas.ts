@@ -137,6 +137,11 @@ const performanceSchema = z.strictObject({
   method: nonEmpty,
 });
 
+const dossierLinkSchema = z.union([
+  z.url(),
+  z.strictObject({ href: z.url(), label: nonEmpty, note: nonEmpty.optional() }),
+]);
+
 export const dossierFrontmatterSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
     error: "Use lowercase words joined by hyphens, e.g. road-guard",
@@ -148,27 +153,30 @@ export const dossierFrontmatterSchema = z.strictObject({
   // Reused in /llms.txt and OG images, so it must stay one line.
   summary: nonEmpty.max(160),
   status: z.enum(STATUSES),
-  role: z.strictObject({
-    type: z.enum(["solo", "team"]),
-    contribution: nonEmpty,
-  }),
+  role: z
+    .strictObject({
+      type: z.enum(["solo", "team"]),
+      contribution: nonEmpty,
+    })
+    .optional(),
   period: periodSchema,
   // Plan §12: last-updated date on each dossier.
   updated: isoDate,
   tags: uniqueList(z.enum(TAGS)),
   stack: uniqueList(nonEmpty),
+  plannedStack: uniqueList(nonEmpty).optional(),
   links: z
     .strictObject({
-      demo: z.url().optional(),
-      github: z.url().optional(),
-      behance: z.url().optional(),
-      writeup: z.url().optional(),
+      demo: dossierLinkSchema.optional(),
+      github: dossierLinkSchema.optional(),
+      behance: dossierLinkSchema.optional(),
+      writeup: dossierLinkSchema.optional(),
     })
     .optional(),
   media: z.array(mediaSchema).optional(),
   performance: z.array(performanceSchema).optional(),
-  /** Shown on the home page (up to three, newest first). */
-  featured: z.boolean().optional(),
+  /** Lower ranks show first. Unranked featured dossiers retain date order. */
+  featured: z.union([z.boolean(), z.number().int().positive()]).optional(),
   /**
    * Awaiting the owner's facts (e.g. a real failure log). Validated, shown
    * with a banner when CONTENT_FIXTURES=1 (CI and E2E), never published.

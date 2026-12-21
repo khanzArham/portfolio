@@ -3,6 +3,9 @@
 export const routes = [
   "/",
   "/projects",
+  "/projects/careersyncai",
+  "/projects/order-tracker",
+  "/projects/house-price-prediction",
   "/projects/fixture",
   "/experience",
   "/skills",

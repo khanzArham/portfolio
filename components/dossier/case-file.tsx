@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CaseStamp } from "@/components/dossier/case-stamp";
+import { DossierLinks } from "@/components/dossier/dossier-links";
 import { MdxBody } from "@/components/dossier/mdx-body";
 import {
   DossierSections,
@@ -7,15 +8,8 @@ import {
 } from "@/components/dossier/dossier-sections";
 import { EvaluationSummary } from "@/components/dossier/evaluation-summary";
 import { Tag } from "@/components/ui/tag";
-import type { Dossier } from "@/lib/content/dossiers";
+import { getDossierStacks, type Dossier } from "@/lib/content/dossiers";
 import { formatDate, formatPeriod, STATUS_LABELS } from "@/lib/format";
-
-const LINK_LABELS = {
-  demo: "Live demo",
-  github: "GitHub",
-  behance: "Behance",
-  writeup: "Write-up",
-} as const;
 
 /**
  * The dossier page (plan §5.3): the case file slides in, has a clear close
@@ -24,10 +18,7 @@ const LINK_LABELS = {
  */
 export function CaseFile({ dossier }: { dossier: Dossier }) {
   const { sections, evaluation } = dossier;
-  const links = Object.entries(dossier.links ?? {}) as [
-    keyof typeof LINK_LABELS,
-    string,
-  ][];
+  const { used, planned } = getDossierStacks(dossier);
 
   const items: DossierSectionItem[] = [
     {
@@ -91,9 +82,9 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
             role="note"
             className="rounded-md border border-line bg-surface px-4 py-3 text-sm text-muted"
           >
-            Work in progress: the failure log
-            {dossier.isAiProject && " and evaluation"} will be added once there
-            is real work to report.
+            In development. The failure log
+            {dossier.isAiProject && " and formal evaluation"} will be added as
+            testing continues.
           </p>
         )}
       <header className="flex flex-col gap-4">
@@ -128,11 +119,15 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
         <p className="max-w-prose text-lg text-muted">{dossier.summary}</p>
 
         <dl className="mt-2 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
-          <dt className="font-mono text-muted">Role</dt>
-          <dd>
-            {dossier.role.type === "solo" ? "Solo" : "Team"} ·{" "}
-            {dossier.role.contribution}
-          </dd>
+          {dossier.role && (
+            <>
+              <dt className="font-mono text-muted">Role</dt>
+              <dd>
+                {dossier.role.type === "solo" ? "Solo" : "Team"} ·{" "}
+                {dossier.role.contribution}
+              </dd>
+            </>
+          )}
           <dt className="font-mono text-muted">Period</dt>
           <dd>{formatPeriod(dossier.period)}</dd>
           <dt className="font-mono text-muted">Tags</dt>
@@ -141,16 +136,26 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
               <Tag key={tag}>{tag}</Tag>
             ))}
           </dd>
-          <dt className="font-mono text-muted">
-            {dossier.status === "in-progress" ? "Planned stack" : "Stack"}
-          </dt>
-          <dd className="flex flex-wrap gap-2">
-            {dossier.stack.map((item) => (
-              <Tag key={item} tone="tech">
-                {item}
-              </Tag>
-            ))}
-          </dd>
+          {(
+            [
+              [planned.length ? "Implemented or tested stack" : "Stack", used],
+              ["Planned stack", planned],
+            ] as const
+          ).map(
+            ([label, stack]) =>
+              stack.length > 0 && (
+                <div key={label} className="contents">
+                  <dt className="font-mono text-muted">{label}</dt>
+                  <dd className="flex flex-wrap gap-2">
+                    {stack.map((item) => (
+                      <Tag key={item} tone="tech">
+                        {item}
+                      </Tag>
+                    ))}
+                  </dd>
+                </div>
+              ),
+          )}
           {dossier.performance?.map((p) => (
             <div key={p.name} className="contents">
               <dt className="font-mono text-muted">{p.name}</dt>
@@ -170,17 +175,7 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
           </dd>
         </dl>
 
-        {links.length > 0 && (
-          <ul className="flex flex-wrap gap-4 text-sm">
-            {links.map(([key, href]) => (
-              <li key={key}>
-                <a href={href} className="underline underline-offset-4">
-                  {LINK_LABELS[key]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <DossierLinks links={dossier.links} />
       </header>
 
       <DossierSections sections={items} />
