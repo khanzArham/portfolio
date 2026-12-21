@@ -23,7 +23,7 @@ const experience = [
     achievements: ["y"],
   },
 ];
-const inProgress = [{ name: "CareerSyncAI", status: "In design" }];
+const inProgress = [{ name: "CareerSyncAI", status: "In development" }];
 
 describe("buildJourney", () => {
   it("builds Origin, Build and Field in the plan's order, without Lab", () => {
@@ -55,10 +55,12 @@ describe("buildJourney", () => {
       dossiers: [],
       inProgress,
     })[1];
-    expect(build.items).toEqual([{ title: "CareerSyncAI", meta: "In design" }]);
+    expect(build.items).toEqual([
+      { title: "CareerSyncAI", meta: "In development" },
+    ]);
   });
 
-  it("switches Build to case files once a dossier ships", () => {
+  it("shows the case file once an in-progress project has a dossier", () => {
     const build = buildJourney({
       education,
       experience,
@@ -66,7 +68,7 @@ describe("buildJourney", () => {
       dossiers: [
         {
           slug: "careersyncai",
-          caseNumber: "CASE-001",
+          caseNumber: "CASE-004",
           title: "CareerSyncAI",
           summary: "s",
           status: "in-progress",
@@ -80,8 +82,8 @@ describe("buildJourney", () => {
     expect(build.summary).toBe("1 case file");
     expect(build.items).toEqual([
       {
-        title: "CareerSyncAI (CASE-001)",
-        meta: "In progress",
+        title: "CareerSyncAI (CASE-004)",
+        meta: "In development",
         href: "/projects/careersyncai",
       },
     ]);

@@ -39,7 +39,7 @@ describe("buildLlmsTxt", () => {
       "- [Sample Project (CASE-004)](https://portfolio-khanzarham.vercel.app/projects/sample-project): A sample dossier summary. Status: Shipped. Stack: Python, FastAPI.",
     );
     expect(text).toContain("[Order Tracker (CASE-002)]");
-    expect(text).toContain("Status: In progress.");
+    expect(text).toContain("Status: In development.");
   });
 
   it("says so when no dossiers are published", () => {

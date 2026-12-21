@@ -3,13 +3,20 @@ import type { skillsSchema } from "@/lib/content/schemas";
 
 // Source: Arham_Zahid_Khan_Generic_Software_Developer_CV_v2 (Oct 2026),
 // "Technical Skills", plus VS Code, Vercel, HTML5 / CSS3, LangChain and
-// CrewAI (owner, 2026-11-04), Pydantic from CareerSyncAI's design, and
+// CrewAI (owner, 2026-11-04), Pydantic from CareerSyncAI's planned stack, and
 // Postman, OOP and System Architecture from the Software & AI Engineer CV
 // (Nov 2026). MS SQL is gone: that CV does not list it. Names must match dossier `stack` entries and
 // role `skills` (case-insensitive); that match links a skill to its
 // evidence. `implies` lists skills that using this one also shows, so
 // work that lists MySQL is evidence for SQL too.
 export const skills = [
+  { name: "NumPy", category: "AI & LLM Orchestration", implies: ["Python"] },
+  { name: "pandas", category: "AI & LLM Orchestration", implies: ["Python"] },
+  {
+    name: "scikit-learn",
+    category: "AI & LLM Orchestration",
+    implies: ["Python"],
+  },
   { name: "LangChain", category: "AI & LLM Orchestration" },
   { name: "CrewAI", category: "AI & LLM Orchestration", implies: ["Python"] },
   { name: "Google Gemini API", category: "AI & LLM Orchestration" },
@@ -54,6 +61,7 @@ export const skills = [
     implies: ["JavaScript", "HTML5 / CSS3"],
   },
   { name: "Next.js", category: "Frontend Development", implies: ["React"] },
+  { name: "Streamlit", category: "Frontend Development", implies: ["Python"] },
   {
     name: "TypeScript",
     category: "Frontend Development",

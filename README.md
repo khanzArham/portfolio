@@ -23,6 +23,18 @@ built.
 - Light and dark themes, reduced-motion support, and `/llms.txt` for AI
   agents.
 
+### CareerSyncAI (CASE-004)
+
+An in-progress final-year team project. The candidate pipeline takes a
+résumé upload through profile extraction via a Gemini API integration, then
+lets the candidate edit the profile before ranking job matches.
+
+The team tested the complete workflow locally with a synthetic résumé, seeded
+jobs, and a mock AI provider. Live Gemini API calls remain unverified.
+Arham implemented JWT authentication in FastAPI and tested the login API
+locally. The backend runs locally, and the public preview shows the interface
+only. [Public frontend preview](https://career-sync-ai-fyp.vercel.app/)
+
 ## Stack
 
 | Area      | Choice                                                            |
@@ -91,7 +103,8 @@ Files starting with `_` are test fixtures; they appear only with
 1. Create `content/projects/<slug>.mdx`. The file name must match `slug`.
 2. Fill in the frontmatter: `caseNumber` (`CASE-005`), `title`, a one-line
    `summary` (160 characters at most), `status` (`shipped`, `in-progress` or
-   `archived`), `role`, `period`, `updated`, `tags` and `stack`. Every stack
+   `archived`), `period`, `updated`, `tags` and `stack`. Include `role` when
+   the contributor's role is documented. Every stack
    item must be a skill in `content/skills.ts`.
 3. Write the sections. Every failure log entry is a `### ` heading saying
    what went wrong, then why, and what changed. A project still
@@ -99,7 +112,9 @@ Files starting with `_` are test fixtures; they appear only with
    real work to report.
 4. For an ML, AI or RAG project, add `<slug>.eval.json` with real
    evaluation data.
-5. Optional: `featured: true` puts it on the home page (three at most),
+5. Set `featured: 1` to put it first on the home page (three at
+   most), `featured: true` opts in without a rank, `plannedStack` separates
+   planned technology from implemented or tested technology,
    `draft: true` keeps it off the live site, and `links`, `media` and
    `performance` add more detail.
 6. Run `npm run validate:content`, then `npm run dev` to preview.

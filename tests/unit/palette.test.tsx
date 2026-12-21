@@ -147,7 +147,8 @@ describe("SkillEvidence", () => {
         { name: "Docker", dossiers: [], roles: [] },
         {
           name: "Vercel",
-          dossiers: ["order-tracker", "brick-breaker"],
+          dossiers: ["brick-breaker"],
+          plannedDossiers: ["order-tracker"],
           roles: [],
         },
       ],
@@ -206,7 +207,7 @@ describe("SkillEvidence", () => {
     ).toHaveAttribute("href", "/experience#field-title");
   });
 
-  it("calls an in-progress project planned, not used", async () => {
+  it("separates used and planned skills within an in-progress project", async () => {
     const user = userEvent.setup();
     const withPlanned = summaries.map((d) =>
       d.slug === "order-tracker" ? { ...d, status: "in-progress" as const } : d,
@@ -224,6 +225,10 @@ describe("SkillEvidence", () => {
       .map((h) => h.textContent);
     expect(titles.indexOf("Brick Breaker")).toBeLessThan(
       titles.indexOf("Order Tracker"),
+    );
+    await user.click(screen.getByRole("button", { name: "React" }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "React was used in Order Tracker.",
     );
   });
 

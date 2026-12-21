@@ -4,16 +4,17 @@ All notable changes to this site. Dates are YYYY-MM-DD.
 
 ## Unreleased
 
-Nothing yet.
+- **CareerSyncAI (CASE-004).** The in-progress final-year team project now
+  leads with the candidate pipeline and distinguishes the local mock-based
+  team test, Arham's FastAPI JWT contribution, and the public frontend preview.
 
 ## [1.0.0] - 2026-11-05
 
 The first public release (MVP): a Software & AI Engineer portfolio built as
 a set of case files.
 
-- **Four case files:** CareerSyncAI (final year project, in design), Order
-  Tracker, Smart Property Rental Management System and Brick Breaker, each
-  with role, method, a real failure log and outcome.
+- **Four case files:** CareerSyncAI (final-year team project), Order
+  Tracker, Smart Property Rental Management System and Brick Breaker.
 - **Pages:** home with journey map and featured work, Work with filters and
   search, Experience, Skills as evidence, About, Contact, and `/llms.txt`.
 - **Search:** keyword search everywhere (Ctrl/⌘ K) and opt-in semantic
@@ -39,10 +40,9 @@ the peer read-through.
   Rental Property Management System (CASE-002, renamed from Smart Property
   Rental System) and Brick Breaker (CASE-001), each with the owner's role,
   method, a real failure log and outcome.
-- **CareerSyncAI case file (CASE-004, in progress).** The final year project
-  in its design phase: the problem, the owner's role and the planned
-  architecture. Dossiers marked `in-progress` may now omit the failure log
-  and evaluation until there is real work to report; the page says so.
+- **CareerSyncAI case file (CASE-004, in progress).** The first version
+  documented the problem, the owner's role and the planned architecture.
+  Dossiers marked `in-progress` may omit the failure log and evaluation.
 - **"Ask the site" search on the Work page (Step 20).** Keyword search works
   immediately; semantic search is opt-in and runs entirely in the visitor's
   browser. Nothing typed is sent to a server, and the page makes no
@@ -95,8 +95,8 @@ the peer read-through.
   is gone, as the CV does not list it. Order Tracker adds Tailwind CSS; the
   rental case file is now "Smart Property Rental Management System"; Brick
   Breaker's fix is described as continuous collision detection;
-  CareerSyncAI plans recruiter and candidate dashboards with a Kanban
-  pipeline. Every skill now leads to evidence.
+  The original CareerSyncAI brief proposed recruiter and candidate dashboards
+  with a Kanban pipeline. Every skill now leads to evidence.
 - **New look: "Software & AI Engineer Studio".** Slate neutrals with a
   sky (light) or cyan (dark) accent and indigo stack badges, about 90% neutral.
   1px borders replace shadows. Inter for text and headings, JetBrains Mono for
@@ -121,8 +121,8 @@ the peer read-through.
   - Skills can imply others (MySQL implies SQL, Next.js implies React and so
     JavaScript), so related skills share their evidence.
   - Shipped dossiers also list Git and GitHub, and Order Tracker JavaScript
-    and HTML5 / CSS3. CareerSyncAI lists its planned stack, shown as
-    "Planned stack" and "Planned:", never "Uses", while it is in progress.
+    and HTML5 / CSS3. At launch, the CareerSyncAI dossier listed only its
+    then-planned stack.
 - **About page.** The bio fills its column beside a profile card: role,
   availability, education, latest role, current project, and GitHub,
   LinkedIn and Email as buttons with their logos.

@@ -78,12 +78,100 @@ test("a shared ?tag= link opens pre-filtered", async ({ page }) => {
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-test("home features the fixture dossier", async ({ page }) => {
-  await page.goto("/");
-  const featured = page.getByRole("region", { name: "Featured dossiers" });
-  await featured.getByRole("link", { name: "Fixture Dossier" }).click();
-  await expect(page).toHaveURL(/\/projects\/fixture$/);
-});
+for (const width of [390, 1280]) {
+  test(`featured work is ordered and fits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const featured = page.getByRole("region", { name: "Featured Work" });
+    await expect(featured.getByRole("heading", { level: 3 })).toHaveText([
+      "CareerSyncAI",
+      "Order Tracker",
+      "House Price Prediction",
+    ]);
+    const preview = featured.getByRole("link", {
+      name: "Public frontend preview",
+    });
+    await expect(preview).toHaveAttribute(
+      "href",
+      "https://career-sync-ai-fyp.vercel.app/",
+    );
+    await preview.click({ trial: true });
+    await expect(featured.getByText(/The backend runs locally/)).toBeVisible();
+    await expect(
+      featured.getByRole("link", { name: "Try Streamlit Demo" }),
+    ).toHaveAttribute(
+      "href",
+      "https://house-price-ai-hvjf3wrypruiadkj5mrfjg.streamlit.app/",
+    );
+    await expect(
+      featured.getByRole("link", { name: "GitHub & Results" }),
+    ).toHaveAttribute("href", "https://github.com/khanzArham/house-price-ai");
+    const journey = page.getByRole("region", { name: "Journey" });
+    expect((await featured.boundingBox())!.y).toBeLessThan(
+      (await journey.boundingBox())!.y,
+    );
+    expect(
+      await page.locator("html").evaluate((html) => html.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await featured.getByRole("link", { name: "CareerSyncAI" }).click();
+    await expect(page).toHaveURL(/\/projects\/careersyncai$/);
+    await expect(
+      page.getByRole("heading", { name: "CareerSyncAI" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/The backend runs locally/).first(),
+    ).toBeVisible();
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /Gemini API integration.*ranked job matches/,
+    );
+    const steps = page.getByRole("list").filter({
+      hasText: "Upload a résumé",
+    });
+    await expect(steps.getByRole("listitem")).toHaveText([
+      /Upload a résumé/,
+      /Extract profile details/,
+      /Review and edit the profile/,
+      /Rank job matches/,
+    ]);
+    const method = page.getByRole(width < 768 ? "button" : "tab", {
+      name: "Method",
+    });
+    await method.click();
+    await expect(
+      page.getByText(/Live Gemini API calls remain unverified/),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/^I implemented JWT authentication/),
+    ).toBeVisible();
+
+    await page.goto("/projects");
+    const careerCard = page.getByRole("article").filter({
+      has: page.getByRole("link", { name: "CareerSyncAI" }),
+    });
+    await expect(
+      careerCard.getByText(/résumé upload.*ranked job matches/i),
+    ).toBeVisible();
+
+    await page.goto("/projects/order-tracker");
+    await expect(
+      page.getByRole("heading", { name: "Order Tracker" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/prevent duplicate subscriptions/),
+    ).toBeVisible();
+
+    await page.goto("/projects/house-price-prediction");
+    const evaluation = page.getByRole(width < 768 ? "button" : "tab", {
+      name: "Evaluation",
+    });
+    await evaluation.click();
+    const metrics = page.getByRole("table", { name: "Key metrics" });
+    for (const value of ["0.878", "17759 USD", "80.3 %"]) {
+      await expect(metrics.getByText(value, { exact: true })).toBeVisible();
+    }
+  });
+}
 
 test("the resume downloads from home and About", async ({ page, request }) => {
   for (const route of ["/", "/about"]) {

@@ -430,7 +430,7 @@ Every PR gets a Vercel preview URL. Use it to review on mobile and in both theme
 | Origin station (BS CS, University of Lahore) | Owner | To write |
 | Build station: first full case file (see open question 6) | Owner + project repo | To write (highest priority AI evidence) |
 | First dossier eval data (confusion matrix, loss curves, metric table) | Training and eval scripts (export to `*.eval.json`) | To export |
-| Build station: CareerSyncAI (FYP) dossier | Owner + project docs | To write |
+| Build station: CareerSyncAI final-year team project | Owner + project docs | [Dossier available](../content/projects/careersyncai.mdx), project in progress |
 | Build station: Order Tracker app | Owner | To write |
 | Field station: NIAIS internship | Owner | To write |
 | Field station: Developers Hub internship | Owner | To write |
@@ -535,7 +535,7 @@ Every PR gets a Vercel preview URL. Use it to review on mobile and in both theme
 3. Resume: which version is the current master?
 4. Contact method: form, direct email, or both?
 5. Micro-AI model: which quantized embedding model to use, after measuring size and quality on a sample of dossier text?
-6. Which dossier carries the first full set of evaluation charts? (RoadGuard removed on 2026-10-29: it is not the owner's project. Decided 2026-10-30: CareerSyncAI, with a new evaluation of its Gemini resume parser.)
+6. Which dossier carries the first full set of evaluation charts? The 2026-10-30 plan proposed evaluating CareerSyncAI's Gemini résumé parser. The [current dossier](../content/projects/careersyncai.mdx) documents a local mock-based workflow test. Live Gemini API calls remain unverified.
 
 ---
 

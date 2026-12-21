@@ -22,6 +22,7 @@ export default function SkillsPage() {
   const skills = getSkills();
   const dossiers = getDossiers();
   const evidence = skillEvidence(skills, dossiers);
+  const plans = skillEvidence(skills, dossiers, "planned");
   const roles = roleEvidence(skills, getExperience());
   const groups = SKILL_CATEGORIES.map((category) => ({
     category,
@@ -30,6 +31,7 @@ export default function SkillsPage() {
       .map((s) => ({
         name: s.name,
         dossiers: evidence.get(s.name) ?? [],
+        plannedDossiers: plans.get(s.name) ?? [],
         roles: roles.get(s.name) ?? [],
       })),
   })).filter((group) => group.skills.length > 0);

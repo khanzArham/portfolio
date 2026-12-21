@@ -2,76 +2,49 @@
 slug: careersyncai
 caseNumber: CASE-004
 title: CareerSyncAI
-summary: Final year project in design. A two-sided hiring platform where AI agents help job seekers improve resumes and help recruiters screen candidates.
+summary: Résumé upload, Gemini API integration for profile extraction, an editable candidate profile, and ranked job matches. Local test used a mock AI provider.
 status: in-progress
-featured: true
+featured: 1
 role:
   type: team
-  contribution: "I lead a team of two and own the system architecture: the multi-agent AI workflows, the FastAPI back end and the logic for both sides of the platform."
+  contribution: Final-year project. I implemented JWT authentication in FastAPI and tested the login API locally.
 period:
   start: 2026
   end: present
-updated: 2026-11-04
+updated: 2026-12-21
 tags: [AI, Web]
-# Planned: development has not started, so this is the intended stack.
-stack:
-  - Next.js
-  - TypeScript
-  - FastAPI
-  - Python
-  - PostgreSQL
-  - LangChain
-  - CrewAI
-  - Google Gemini API
-  - Anthropic Claude
-  - Pydantic
-  - REST APIs
-  - JWT Authentication
-  - Alembic
-  - Tailwind CSS
-  - JavaScript
-  - HTML5 / CSS3
-  - Docker
-  - Swagger / OpenAPI
-  - Prompt Engineering & Contracts
-  - Structured JSON Output
-  - Ground-Truth Eval Suites
-  - AI Automation Workflows
-  - Claude Code
-  - Claude Skills & Plugins
-  - MCP (Model Context Protocol)
-  - Git
-  - GitHub
-  - VS Code
-  - Vercel
-  - Linux
-  - Postman
-  - System Architecture
+stack: [Python, FastAPI, JWT Authentication, REST APIs, Docker]
+plannedStack: [Google Gemini API, LangChain, CrewAI, PostgreSQL, Pydantic]
+links:
+  demo:
+    href: https://career-sync-ai-fyp.vercel.app/
+    label: Public frontend preview
+    note: The backend runs locally. The public preview shows the interface only.
 ---
 
 ## Brief
 
-Hiring is slow on both sides. Job seekers send resumes that applicant tracking systems (ATS) filter out, and recruiters spend hours screening applications by hand.
+CareerSyncAI is an **in-progress final-year team project** that helps candidates turn a résumé into an editable profile and find relevant jobs.
 
-CareerSyncAI is my final year project: one platform with two sides.
+### Candidate workflow
 
-- **Job seekers** get AI help to optimize their resume for ATS and to automate applications.
-- **Recruiters** get automated resume screening, semantic matching of candidates to roles, and shortlisting.
-
-The project is in its **design phase**: the architecture and documentation are being written, and development has not started yet.
+1. **Upload a résumé.** The candidate submits a résumé for background processing.
+2. **Extract profile details.** The Gemini API integration is designed to pull out skills and other profile details.
+3. **Review and edit the profile.** The candidate checks and corrects the extracted information.
+4. **Rank job matches.** The workflow ranks jobs using the reviewed profile.
 
 ## Method
 
-The planned architecture:
+### Local team demo
 
-- **Next.js** with TypeScript and Tailwind CSS for responsive candidate and recruiter dashboards, including a Kanban board for the hiring pipeline.
-- **FastAPI** for an asynchronous Python back end that runs the AI pipelines, with **PostgreSQL** for data.
-- **Multi-agent workflows** orchestrated with **LangChain** and **CrewAI**, running on **Google Gemini** models.
+We tested the end-to-end workflow locally in Docker Compose with a synthetic résumé and four seeded jobs. A mock AI provider supplied the extraction in place of Gemini. Live Gemini API calls remain unverified.
 
-The key design decision: split the work into small, specialized agents, such as a Resume Parser Agent and a Skill Evaluator Agent, rather than give one large prompt several jobs at once. Every agent returns structured output validated against a strict Pydantic JSON schema, so each step can be tested on its own and a bad output fails loudly instead of drifting.
+### My contribution
+
+I implemented JWT authentication in FastAPI and tested the login API locally.
 
 ## Outcome
 
-**Where it stands:** in design. The architecture and documentation come first; development follows.
+### Planned
 
-**What comes next:** the resume parser is the first piece to be built and evaluated, by measuring its accuracy against a hand-labelled set of resumes. Those results, and the failure log, will be added to this case file once there is real work to report.
+Verify live Gemini API calls, add CV generation and tailoring, and build automated candidate screening and recruiter shortlisting.
