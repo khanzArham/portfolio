@@ -30,15 +30,17 @@ export function CircuitBackground() {
   const id = useId();
   const svg = useRef<SVGSVGElement>(null);
   const hotspot = useRef<SVGCircleElement>(null);
+  const glowLayer = useRef<SVGGElement>(null);
   const ripple = useRef<SVGGElement>(null);
   const ring = useRef<SVGCircleElement>(null);
 
   useEffect(() => {
     const surface = svg.current;
     const light = hotspot.current;
+    const glow = glowLayer.current;
     const pulse = ripple.current;
     const wave = ring.current;
-    if (!surface || !light || !pulse || !wave) return;
+    if (!surface || !light || !glow || !pulse || !wave) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -64,6 +66,7 @@ export function CircuitBackground() {
         light.setAttribute("cx", String(point.x));
         light.setAttribute("cy", String(point.y));
         light.setAttribute("opacity", "1");
+        if (glow?.hasAttribute("display")) glow.removeAttribute("display");
       });
     }
 
@@ -71,6 +74,7 @@ export function CircuitBackground() {
       window.cancelAnimationFrame(frame);
       frame = 0;
       light?.setAttribute("opacity", "0");
+      glow?.setAttribute("display", "none");
     }
 
     function clearEffects() {
@@ -204,7 +208,7 @@ export function CircuitBackground() {
         href={`#${id}-board`}
         className="opacity-[0.16] sm:opacity-[0.24] dark:opacity-[0.22] sm:dark:opacity-[0.32]"
       />
-      <g mask={`url(#${id}-spot)`} opacity=".62">
+      <g ref={glowLayer} display="none" mask={`url(#${id}-spot)`} opacity=".62">
         <rect width="1440" height="900" fill={`url(#${id}-grid)`} />
         <use href={`#${id}-board`} />
       </g>

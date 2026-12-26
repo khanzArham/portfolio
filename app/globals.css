@@ -278,7 +278,7 @@
 
 /*
  * More scroll effects, on the same terms as .reveal above: the hero eases
- * away as it leaves, section titles slide in, and skill chips pop in.
+ * away as it leaves and section titles slide in.
  */
 @keyframes hero-out {
   to {
@@ -294,13 +294,6 @@
   }
 }
 
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    scale: 0.6;
-  }
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-exit {
@@ -313,12 +306,6 @@
       animation: slide-in-left linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
-    }
-
-    .reveal-pop {
-      animation: pop-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
     }
   }
 }

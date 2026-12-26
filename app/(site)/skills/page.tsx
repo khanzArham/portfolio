@@ -38,7 +38,8 @@ export default function SkillsPage() {
 
   return (
     <div className="flex flex-col gap-10">
-      <h1 className="font-display text-4xl font-semibold tracking-tight">
+      {/* Keep the first-screen title independent of the downloaded font. */}
+      <h1 className="text-4xl font-semibold tracking-tight [font-family:system-ui,sans-serif]">
         Skills
       </h1>
       <SkillEvidence groups={groups} dossiers={dossiers.map(toSummary)} />
