@@ -7,6 +7,7 @@ import {
   type DossierSectionItem,
 } from "@/components/dossier/dossier-sections";
 import { EvaluationSummary } from "@/components/dossier/evaluation-summary";
+import { SubscriptionComparison } from "@/components/dossier/subscription-comparison";
 import { Tag } from "@/components/ui/tag";
 import { getDossierStacks, type Dossier } from "@/lib/content/dossiers";
 import { formatDate, formatPeriod, STATUS_LABELS } from "@/lib/format";
@@ -18,6 +19,7 @@ import { formatDate, formatPeriod, STATUS_LABELS } from "@/lib/format";
  */
 export function CaseFile({ dossier }: { dossier: Dossier }) {
   const { sections, evaluation } = dossier;
+  const isHousePrice = dossier.slug === "house-price-prediction";
   const { used, planned } = getDossierStacks(dossier);
 
   const items: DossierSectionItem[] = [
@@ -44,7 +46,7 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
       ? [
           {
             id: "evaluation",
-            title: "Evaluation",
+            title: isHousePrice ? "Results" : "Evaluation",
             content: <EvaluationSummary evaluation={evaluation} />,
           },
         ]
@@ -53,7 +55,7 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
       ? [
           {
             id: "failure-log",
-            title: "Failure Log",
+            title: isHousePrice ? "Limitations" : "Failure Log",
             content: <MdxBody source={sections.failureLog} />,
           },
         ]
@@ -113,17 +115,19 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
             Close file
           </Link>
         </div>
-        <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="font-editorial text-5xl leading-tight tracking-tight sm:text-6xl">
           {dossier.title}
         </h1>
         <p className="max-w-prose text-lg text-muted">{dossier.summary}</p>
+        <DossierLinks links={dossier.links} />
 
         <dl className="mt-2 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
           {dossier.role && (
             <>
               <dt className="font-mono text-muted">Role</dt>
               <dd>
-                {dossier.role.type === "solo" ? "Solo" : "Team"} ·{" "}
+                {dossier.role.type &&
+                  `${dossier.role.type === "solo" ? "Solo" : "Team"} · `}
                 {dossier.role.contribution}
               </dd>
             </>
@@ -174,10 +178,9 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
             </time>
           </dd>
         </dl>
-
-        <DossierLinks links={dossier.links} />
       </header>
 
+      {dossier.slug === "order-tracker" && <SubscriptionComparison />}
       <DossierSections sections={items} />
     </article>
   );

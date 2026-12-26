@@ -1,18 +1,18 @@
-// Light ("Technical journal") color tokens for places that cannot read CSS
+// Light color tokens for places that cannot read CSS
 // variables, such as next/og share images. Must match styles/tokens.css;
 // tests/unit/tokens.test.ts fails if they drift apart.
 export const lightTokens = {
-  paper: "#f8fafc",
-  surface: "#f1f5f9",
-  "surface-raised": "#ffffff",
-  line: "#e2e8f0",
-  "line-strong": "#7c8ba1",
-  ink: "#0f172a",
-  muted: "#5f6e84",
-  accent: "#0369a1",
-  "on-accent": "#ffffff",
-  tech: "#4f46e5",
-  success: "#15803d",
+  paper: "#f5f2eb",
+  surface: "#ede9df",
+  "surface-raised": "#fcfaf5",
+  line: "#d9d6cb",
+  "line-strong": "#716f66",
+  ink: "#17262e",
+  muted: "#4c5b60",
+  accent: "#08665f",
+  "on-accent": "#fffdf6",
+  tech: "#07615b",
+  success: "#16693f",
   danger: "#b91c1c",
   "window-close": "#ff5f57",
   "window-min": "#febc2e",
@@ -35,4 +35,12 @@ export const lightTokens = {
   "on-seq-5": "#ffffff",
   "on-seq-6": "#ffffff",
   "on-seq-7": "#ffffff",
+} as const;
+
+export const darkOgTokens = {
+  paper: "#0e1928",
+  ink: "#f4eee3",
+  muted: "#adbcc5",
+  accent: "#80c8b9",
+  "on-accent": "#102624",
 } as const;

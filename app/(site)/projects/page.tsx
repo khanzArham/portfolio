@@ -26,7 +26,7 @@ export default function ProjectsPage() {
       {dossiers.length === 0 ? (
         <p className="text-muted">Project dossiers are being prepared.</p>
       ) : (
-        // The filter reads ?tag= in the browser; until then (and without
+        // The filter reads the query in the browser; until then (and without
         // JavaScript) the full list renders from the static HTML.
         <Suspense fallback={<DossierGrid dossiers={dossiers} />}>
           <ProjectFilter dossiers={dossiers} />

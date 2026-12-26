@@ -3,8 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { routes } from "./routes";
 
 // Plan §7.2: WCAG 2.2 AA in both themes, with no critical or serious
-// violations. The theme follows the system setting (next-themes
-// "system"), so emulating the color scheme exercises the real path.
+// violations. The tests exercise a saved preference in each theme.
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const BLOCKING = new Set(["critical", "serious"]);
 
@@ -28,6 +27,12 @@ for (const colorScheme of ["light", "dark"] as const) {
     // Reduced motion: scroll reveals would otherwise catch text mid-fade,
     // and contrast is judged on the settled page.
     test.use({ colorScheme, reducedMotion: "reduce" });
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript(
+        (theme) => localStorage.setItem("theme", theme),
+        colorScheme,
+      );
+    });
 
     for (const route of routes) {
       test(route, async ({ page }) => {

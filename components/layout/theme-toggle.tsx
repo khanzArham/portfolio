@@ -30,12 +30,15 @@ function isThemeChoice(value: string | undefined): value is ThemeChoice {
 }
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
 
   const current: ThemeChoice =
-    hydrated && isThemeChoice(theme) ? theme : "system";
-  const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+    hydrated && isThemeChoice(theme) ? theme : "dark";
+  const next =
+    (current === "system" ? resolvedTheme : current) === "light"
+      ? "dark"
+      : "light";
 
   return (
     <button
@@ -43,7 +46,7 @@ export function ThemeToggle() {
       onClick={() => switchTheme(setTheme, next)}
       aria-label={`Theme: ${LABELS[current]}. Switch to ${LABELS[next]}.`}
       title={`Theme: ${LABELS[current]}`}
-      className="inline-flex size-10 items-center justify-center rounded-md text-ink transition-colors duration-fast ease-standard hover:bg-surface"
+      className="inline-flex size-11 items-center justify-center rounded-md text-ink transition-colors duration-fast ease-standard hover:bg-surface"
     >
       <ThemeIcon theme={current} />
     </button>

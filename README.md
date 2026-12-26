@@ -1,6 +1,6 @@
 # Arham Zahid Khan: Portfolio
 
-The personal site of Arham Zahid Khan, a Software & AI Engineer. Each
+The personal site of Arham Zahid Khan, a junior software developer. Each
 project is presented as a **case file**: the brief, the method, the
 evaluation where there is one, and a **failure log** of what went wrong and
 what changed. The aim is to show how the work was done, not only what was
@@ -11,7 +11,8 @@ built.
 ## What is on the site
 
 - **Work:** case files (dossiers) with tabs on desktop and an accordion on
-  mobile, filters by tag, and charts for projects that have evaluation data.
+  mobile, filters for Web, Backend, and AI & Data, and charts for projects
+  that have evaluation data.
 - **Ask the site:** keyword search on every page (Ctrl/⌘ K), plus optional
   semantic search on the Work page that runs entirely in the browser. Nothing
   typed is sent to a server.
@@ -20,7 +21,7 @@ built.
 - **Journey, Experience, About, Contact:** a journey map, roles and
   education, a profile card, a résumé download and a contact form (email via
   Resend, rate-limited with Upstash).
-- Light and dark themes, reduced-motion support, and `/llms.txt` for AI
+- A dark-first theme with a light option, reduced-motion support, and `/llms.txt` for AI
   agents.
 
 ### CareerSyncAI (CASE-004)
@@ -33,7 +34,7 @@ The team tested the complete workflow locally with a synthetic résumé, seeded
 jobs, and a mock AI provider. Live Gemini API calls remain unverified.
 Arham implemented JWT authentication in FastAPI and tested the login API
 locally. The backend runs locally, and the public preview shows the interface
-only. [Public frontend preview](https://career-sync-ai-fyp.vercel.app/)
+only. [Frontend Preview](https://career-sync-ai-fyp.vercel.app/)
 
 ## Stack
 

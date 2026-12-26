@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { DossierCard } from "@/components/dossier/dossier-card";
+import { FeaturedDossierCard } from "@/components/dossier/featured-dossier-card";
 import { JourneyMap } from "@/components/journey/journey-map";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getDossiers, toSummary } from "@/lib/content/dossiers";
+import { getDossiers } from "@/lib/content/dossiers";
 import { getEducation, getExperience } from "@/lib/content/profile";
 import { buildJourney } from "@/lib/journey";
 import { hasResume } from "@/lib/public-files";
 import { pageMetadata, personJsonLd } from "@/lib/seo";
-import { projectsInProgress, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  description: `${site.owner}: ${site.positioning} Case files of ML, AI and web projects, with evaluations and failure logs.`,
+  description: site.positioning,
   path: "/",
 });
 
@@ -26,69 +26,86 @@ export default function HomePage() {
     .slice(0, MAX_FEATURED);
 
   return (
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col gap-7 sm:gap-14">
       <JsonLd data={personJsonLd} />
       <section
         aria-labelledby="hero-title"
-        className="hero-exit flex flex-col gap-6"
+        className="grid items-center gap-4 border-b border-line pb-5 sm:gap-6 sm:pt-6 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-10"
       >
-        <p className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-surface-raised px-3 py-1 font-mono text-xs text-muted">
-          <span aria-hidden="true" className="size-2 rounded-full bg-success" />
-          {site.availability}
-        </p>
-        <p className="font-mono text-sm text-accent">{site.role}</p>
-        <h1
-          id="hero-title"
-          className="font-display text-5xl font-semibold tracking-tight sm:text-6xl"
-        >
-          {site.owner}
-        </h1>
-        <p className="max-w-prose text-xl leading-8">{site.heroDescription}</p>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/projects"
-            className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-on-accent"
+        <div className="home-intro flex min-w-0 flex-col items-start gap-4 sm:gap-5">
+          <p className="text-base font-medium text-accent">{site.role}</p>
+          <h1
+            id="hero-title"
+            className="font-editorial text-[3.25rem] leading-[0.99] tracking-tight sm:text-7xl lg:text-[4.65rem]"
           >
-            View work
-          </Link>
-          {hasResume() && (
-            <a
-              href="/resume.pdf"
-              download
-              className="inline-flex h-11 items-center rounded-md border border-line-strong px-5 font-medium transition-colors duration-fast ease-standard hover:bg-surface"
+            {site.owner}
+          </h1>
+          <p className="max-w-prose text-left text-lg leading-7 text-muted sm:text-xl">
+            {site.positioning}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <Link
+              href="/projects"
+              className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-on-accent transition-colors duration-fast ease-standard hover:bg-accent/90"
             >
-              Download Resume
-            </a>
-          )}
-          <Link
-            href="/contact"
-            className="inline-flex h-11 items-center rounded-md border border-line-strong px-5 font-medium transition-colors duration-fast ease-standard hover:bg-surface"
-          >
-            Contact
-          </Link>
+              View Projects
+            </Link>
+            {hasResume() && (
+              <a
+                href="/resume.pdf"
+                download
+                className="inline-flex h-11 items-center rounded-md border border-line-strong px-5 font-medium transition-colors duration-fast ease-standard hover:bg-surface"
+              >
+                Download Resume
+              </a>
+            )}
+          </div>
+          <ul aria-label="Profiles" className="flex flex-wrap gap-x-5">
+            {(
+              [
+                ["GitHub", site.social.github],
+                ["LinkedIn", site.social.linkedin],
+              ] as const
+            ).map(([label, href]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink underline decoration-accent underline-offset-4 transition-colors duration-fast ease-standard hover:text-accent"
+                >
+                  {label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <JourneyMap
+          milestones={buildJourney(getEducation(), getExperience())}
+        />
       </section>
 
       {featured.length > 0 && (
         <section
           aria-labelledby="featured-title"
-          className="flex flex-col gap-6"
+          className="flex flex-col gap-5"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h2
               id="featured-title"
-              className="reveal-left font-display text-2xl font-semibold"
+              className="font-editorial text-[2.05rem] tracking-tight sm:text-4xl"
             >
               Featured Work
             </h2>
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
+              className="group inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent underline underline-offset-4"
             >
               See all work
               <span
                 aria-hidden="true"
-                className="transition-transform duration-fast ease-standard group-hover:translate-x-0.5"
+                className="transition-transform duration-fast ease-standard motion-safe:group-hover:translate-x-0.5"
               >
                 →
               </span>
@@ -96,22 +113,13 @@ export default function HomePage() {
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((d) => (
-              <li key={d.slug}>
-                <DossierCard dossier={toSummary(d)} featured links={d.links} />
+              <li key={d.slug} className="home-project">
+                <FeaturedDossierCard dossier={d} />
               </li>
             ))}
           </ul>
         </section>
       )}
-
-      <JourneyMap
-        stations={buildJourney({
-          education: getEducation(),
-          experience: getExperience(),
-          dossiers: dossiers.map(toSummary),
-          inProgress: projectsInProgress,
-        })}
-      />
     </div>
   );
 }

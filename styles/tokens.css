@@ -1,34 +1,23 @@
 /*
- * Design tokens (plan §5.2). Each token has one name, with a Light
- * ("Technical journal") value in @theme and a Dark ("Obsidian studio") value
- * on .dark, the class next-themes sets on <html>. Tailwind utilities read
- * the CSS variables, so bg-paper, text-ink, etc. follow the active theme.
- *
- * WCAG contrast is noted against --color-paper unless stated.
- *
- * Colour rule: about 90% of the interface stays neutral slate. The accent
- * (sky / cyan) marks links, active states and primary actions; tech (indigo /
- * violet) marks stack badges. Borders, not shadows, separate surfaces.
- * Focus rings use --color-ink in both themes.
+ * Engineering Field Notes uses warm paper and ink-blue surfaces.
+ * Tailwind utilities follow the theme class on the document root.
  */
 
 @theme {
   /* Only these colors exist; Tailwind's default palette is removed. */
   --color-*: initial;
-  --color-paper: #f8fafc; /* page canvas */
-  --color-surface: #f1f5f9; /* hover and inset backgrounds */
-  --color-surface-raised: #ffffff; /* cards */
-  --color-line: #e2e8f0; /* 1px separators (decorative) */
-  --color-line-strong: #7c8ba1; /* input borders: 3.46:1 on cards */
-  --color-ink: #0f172a; /* 17.06:1 */
-  /* Slightly deeper than slate-500 so it stays AA on --color-surface. */
-  --color-muted: #5f6e84; /* 4.96:1, 4.73:1 on surface */
-  /* sky-700: sky-600 (#0284c7) is only 3.91:1, too low for text. */
-  --color-accent: #0369a1; /* 5.67:1 */
-  --color-on-accent: #ffffff; /* 5.93:1 on accent */
-  --color-tech: #4f46e5; /* 6.29:1 on cards */
-  --color-success: #15803d; /* 4.79:1 */
-  --color-danger: #b91c1c; /* 6.18:1 */
+  --color-paper: #f5f2eb;
+  --color-surface: #ede9df;
+  --color-surface-raised: #fcfaf5;
+  --color-line: #d9d6cb;
+  --color-line-strong: #716f66;
+  --color-ink: #17262e;
+  --color-muted: #4c5b60;
+  --color-accent: #08665f;
+  --color-on-accent: #fffdf6;
+  --color-tech: #07615b;
+  --color-success: #16693f;
+  --color-danger: #b91c1c;
   /* Window controls on terminal-style title bars (macOS red, amber, green):
      decoration only, the same in both themes. */
   --color-window-close: #ff5f57;
@@ -78,19 +67,21 @@
   --color-on-seq-7: #ffffff;
 }
 
-.dark {
-  --color-paper: #0b0f17;
-  --color-surface: #111827;
-  --color-surface-raised: #141c2b;
-  --color-line: #1e293b;
-  --color-line-strong: #64748b; /* 3.59:1 on cards */
-  --color-ink: #f8fafc; /* 18.33:1 */
-  --color-muted: #94a3b8; /* 7.48:1, 6.65:1 on cards */
-  --color-accent: #38bdf8; /* 8.95:1 */
-  --color-on-accent: #0b0f17; /* 8.95:1 on accent */
-  --color-tech: #818cf8; /* 5.72:1 on cards */
-  --color-success: #4ade80; /* 11.01:1 */
-  --color-danger: #f87171; /* 6.93:1 */
+.dark,
+:root:not(.light) {
+  color-scheme: dark;
+  --color-paper: #0e1928;
+  --color-surface: #142234;
+  --color-surface-raised: #172638;
+  --color-line: #2d4051;
+  --color-line-strong: #788b9b;
+  --color-ink: #f4eee3;
+  --color-muted: #adbcc5;
+  --color-accent: #80c8b9;
+  --color-on-accent: #102624;
+  --color-tech: #9bcfc3;
+  --color-success: #83c9a2;
+  --color-danger: #f5a398;
   --color-chart-1: #3987e5;
   --color-chart-2: #d95926;
   --color-chart-3: #199e70;

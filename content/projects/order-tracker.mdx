@@ -2,12 +2,15 @@
 slug: order-tracker
 caseNumber: CASE-003
 title: Order Tracker
-summary: Real-time Firestore order updates, with React listener cleanup to prevent duplicate subscriptions.
+summary: Duplicate Firestore subscriptions drove up reads. I moved the listener into a custom React hook and detached it on unmount.
 status: shipped
 featured: 2
+featuredDetails:
+  problem: Duplicate Firestore subscriptions used up the read quota during testing.
+  evidence: The case study shows the listener lifecycle before and after the fix.
 role:
   type: solo
-  contribution: Designed and built the app end to end, including the Firestore data model and security rules.
+  contribution: I built the app and moved its Firestore listener into a custom React hook with unmount cleanup.
 period:
   start: 2026
   end: 2026

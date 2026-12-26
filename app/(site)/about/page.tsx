@@ -152,8 +152,8 @@ export default function AboutPage() {
               For employers
             </span>
             <p className="text-left">
-              Looking to hire an AI or Software Engineer? Explore my resume or
-              start a conversation about open opportunities.
+              Hiring a junior software developer for backend or full-stack work?
+              Download my résumé or get in touch.
             </p>
             <div className="mt-auto flex flex-wrap gap-2 pt-1">
               <Link href="/contact" className={buttonClass()}>

@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DossierCard } from "@/components/dossier/dossier-card";
 import type { DossierSummary } from "@/lib/content/dossiers";
-import { TAGS, type Tag } from "@/lib/content/tags";
+import { AI_TAGS, TAGS } from "@/lib/content/tags";
 
 export function DossierGrid({ dossiers }: { dossiers: DossierSummary[] }) {
   return (
@@ -17,64 +17,103 @@ export function DossierGrid({ dossiers }: { dossiers: DossierSummary[] }) {
   );
 }
 
-const isTag = (value: string | null): value is Tag =>
-  TAGS.includes(value as Tag);
+const categories = [
+  {
+    id: "web",
+    label: "Web",
+    matches: (dossier: DossierSummary) =>
+      dossier.tags.includes("Web") || dossier.stack.includes("Streamlit"),
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    matches: (dossier: DossierSummary) =>
+      dossier.stack.some((item) =>
+        ["FastAPI", "Firebase", "MySQL"].includes(item),
+      ),
+  },
+  {
+    id: "ai-data",
+    label: "AI & Data",
+    matches: (dossier: DossierSummary) =>
+      dossier.tags.some((tag) => AI_TAGS.includes(tag)) ||
+      dossier.stack.includes("SQL"),
+  },
+] as const;
 
-/** Tag filter synced to ?tag= so a filtered list can be shared. */
+/** Category selections are shareable; older ?tag= links still filter by tag. */
 export function ProjectFilter({ dossiers }: { dossiers: DossierSummary[] }) {
   const router = useRouter();
   const pathname = usePathname();
-  const param = useSearchParams().get("tag");
-  const active = isTag(param) ? param : null;
+  const params = useSearchParams();
+  const category = categories.find(({ id }) => id === params.get("category"));
+  const tag = category
+    ? undefined
+    : TAGS.find((value) => value === params.get("tag"));
+  const active =
+    category?.id ??
+    (tag === "Web"
+      ? "web"
+      : tag && AI_TAGS.includes(tag)
+        ? "ai-data"
+        : undefined);
+  const visible = category
+    ? dossiers.filter(category.matches)
+    : tag
+      ? dossiers.filter((dossier) => dossier.tags.includes(tag))
+      : dossiers;
 
-  // Only offer tags that at least one dossier uses.
-  const tags = TAGS.filter((tag) => dossiers.some((d) => d.tags.includes(tag)));
-  const visible = active
-    ? dossiers.filter((d) => d.tags.includes(active))
-    : dossiers;
-
-  const select = (tag: Tag | null) =>
-    router.replace(tag ? `${pathname}?tag=${tag}` : pathname, {
+  function select(id?: (typeof categories)[number]["id"]) {
+    const query = new URLSearchParams(params.toString());
+    query.delete("tag");
+    if (id) query.set("category", id);
+    else query.delete("category");
+    router.replace(query.size ? `${pathname}?${query.toString()}` : pathname, {
       scroll: false,
     });
+  }
 
   const buttonClass = (pressed: boolean) =>
-    `rounded-md px-3 py-1.5 font-mono text-sm transition-colors duration-fast ease-standard ${pressed ? "bg-ink text-paper" : "border border-line text-muted hover:text-ink"}`;
+    `min-h-11 rounded-md border px-3 text-sm font-medium transition-colors duration-fast ease-standard ${pressed ? "border-accent bg-accent text-on-accent" : "border-line-strong text-ink hover:bg-surface"}`;
 
   return (
     <div className="flex flex-col gap-6">
       <div
         role="group"
-        aria-label="Filter by tag"
+        aria-label="Filter projects"
         className="flex flex-wrap gap-2"
       >
         <button
           type="button"
-          aria-pressed={active === null}
-          onClick={() => select(null)}
-          className={buttonClass(active === null)}
+          aria-pressed={!category && !tag}
+          onClick={() => select()}
+          className={buttonClass(!category && !tag)}
         >
           All
         </button>
-        {tags.map((tag) => (
+        {categories.map(({ id, label }) => (
           <button
-            key={tag}
+            key={id}
             type="button"
-            aria-pressed={active === tag}
-            onClick={() => select(tag)}
-            className={buttonClass(active === tag)}
+            aria-pressed={active === id}
+            onClick={() => select(id)}
+            className={buttonClass(active === id)}
           >
-            {tag}
+            {label}
           </button>
         ))}
       </div>
 
       <p role="status" className="font-mono text-sm text-muted">
         {visible.length} {visible.length === 1 ? "dossier" : "dossiers"}
-        {active ? ` tagged ${active}` : ""}
+        {category ? ` in ${category.label}` : tag ? ` tagged ${tag}` : ""}
       </p>
 
-      <DossierGrid dossiers={visible} />
+      {visible.length ? (
+        <DossierGrid dossiers={visible} />
+      ) : (
+        <p className="text-muted">No projects match this filter.</p>
+      )}
     </div>
   );
 }

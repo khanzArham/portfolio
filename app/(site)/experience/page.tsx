@@ -9,7 +9,6 @@ export const metadata = pageMetadata({
   path: "/experience",
 });
 
-// Field (work) first, then Origin (education), as on the journey map.
 export default function ExperiencePage() {
   const experience = getExperience();
   const education = getEducation();
@@ -25,7 +24,7 @@ export default function ExperiencePage() {
           id="field-title"
           className="reveal-left font-display text-2xl font-semibold"
         >
-          Field
+          Work Experience
         </h2>
         <ol className="flex flex-col gap-6">
           {experience.map((item) => (
@@ -59,7 +58,7 @@ export default function ExperiencePage() {
           id="origin-title"
           className="reveal-left font-display text-2xl font-semibold"
         >
-          Origin
+          Education
         </h2>
         <ol className="flex flex-col gap-6">
           {education.map((item) => (

@@ -2,9 +2,14 @@
 slug: house-price-prediction
 caseNumber: CASE-005
 title: House Price Prediction
-summary: The neural network achieved R² 0.878 and a mean absolute error of USD 17,759 on 289 held-out Ames homes.
+summary: The neural network achieved R² 0.878 and MAE $17,759 on 289 held-out homes from historical Ames sales.
 status: shipped
 featured: 3
+featuredDetails:
+  problem: Estimate historical Ames sale prices from basic property details.
+  evidence: R² 0.878 and MAE $17,759 on 289 held-out homes. The model overestimated lower-priced homes.
+role:
+  contribution: I added the neural-network comparison, error analysis, and Streamlit app.
 period:
   start: 2026-12
   end: 2026-12
@@ -12,12 +17,7 @@ updated: 2026-12-21
 tags: [ML]
 stack: [Python, NumPy, pandas, scikit-learn, Streamlit]
 links:
-  demo:
-    href: https://house-price-ai-hvjf3wrypruiadkj5mrfjg.streamlit.app/
-    label: Try Streamlit Demo
-  github:
-    href: https://github.com/khanzArham/house-price-ai
-    label: GitHub & Results
+  github: https://github.com/khanzArham/house-price-ai
 ---
 
 ## Brief
@@ -40,4 +40,4 @@ On the small slice below USD 100,000, the neural network overestimated prices by
 
 ## Outcome
 
-On the 289 held-out homes, the neural-network regression reached R² 0.878 and a mean absolute error of USD 17,759. The nominal 80% estimate band covered 80.3% of those homes. The Evaluation tab and source results are available even when the Streamlit demo is asleep.
+On the 289 held-out homes, the neural-network regression reached R² 0.878 and a mean absolute error of USD 17,759. The nominal 80% estimate band covered 80.3% of those homes. See Results for the metrics and Limitations for the price-band error analysis.

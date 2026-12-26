@@ -7,6 +7,7 @@
 /* Font families come from next/font variables set on <html>. */
 @theme inline {
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
@@ -67,37 +68,66 @@
   }
 }
 
-/*
- * Journey map path (plan §5.3): the fill grows as the map scrolls through
- * the viewport. Pure CSS scroll-driven animation, no JavaScript. Browsers
- * without animation-timeline, and visitors who prefer reduced motion, see
- * the full static line instead.
- */
-@keyframes journey-fill {
+/* Homepage motion leaves text readable at every point in the animation. */
+@keyframes home-enter {
   from {
-    scale: var(--journey-fill-from);
-  }
-  to {
-    scale: 1;
+    opacity: 0.84;
+    transform: translateY(0.5rem);
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .journey-path-fill {
-      /* Grows downward on small screens, left to right from md up. */
-      --journey-fill-from: 1 0;
-      transform-origin: top;
-      animation: journey-fill linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 60%;
-    }
+.home-project > article {
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    translate var(--duration-base) var(--ease-standard);
+}
 
-    @media (width >= 48rem) {
-      .journey-path-fill {
-        --journey-fill-from: 0 1;
-        transform-origin: left;
-      }
+.home-project:focus-within > article {
+  border-color: var(--color-line-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-project:hover > article {
+    border-color: var(--color-line-strong);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-intro > *,
+  .home-journey {
+    animation: home-enter 420ms var(--ease-standard) backwards;
+  }
+
+  .home-intro > h1 {
+    animation-delay: 35ms;
+  }
+
+  .home-intro > h1 + p {
+    animation-delay: 70ms;
+  }
+
+  .home-intro > div,
+  .home-intro > ul,
+  .home-journey {
+    animation-delay: 100ms;
+  }
+
+  .home-intro:focus-within > *,
+  .home-journey:focus-within {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .home-project:not(:focus-within) {
+      animation: home-enter var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-project:hover > article {
+      translate: 0 -3px;
     }
   }
 }
@@ -248,8 +278,7 @@
 
 /*
  * More scroll effects, on the same terms as .reveal above: the hero eases
- * away as it leaves, section titles slide in, skill chips pop in, and the
- * journey dots pop in turn as the map scrolls into view.
+ * away as it leaves, section titles slide in, and skill chips pop in.
  */
 @keyframes hero-out {
   to {
@@ -290,27 +319,6 @@
       animation: pop-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
-    }
-
-    .journey {
-      view-timeline-name: --journey;
-    }
-
-    .journey-dot {
-      animation: pop-in linear both;
-      animation-timeline: --journey;
-    }
-
-    .journey li:nth-child(1) .journey-dot {
-      animation-range: entry 20% entry 60%;
-    }
-
-    .journey li:nth-child(2) .journey-dot {
-      animation-range: entry 50% entry 90%;
-    }
-
-    .journey li:nth-child(n + 3) .journey-dot {
-      animation-range: entry 80% cover 40%;
     }
   }
 }
