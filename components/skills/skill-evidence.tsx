@@ -124,7 +124,7 @@ export function SkillEvidence({
                 <section
                   key={category}
                   aria-labelledby={`skills-${slug(category)}`}
-                  className="reveal flex flex-col gap-4 rounded-lg border border-line bg-surface-raised p-5"
+                  className="flex flex-col gap-4 rounded-lg border border-line bg-surface-raised p-5"
                 >
                   <h2
                     id={`skills-${slug(category)}`}
@@ -136,7 +136,7 @@ export function SkillEvidence({
                     {skills.map((skill) => {
                       const pressed = selected === skill.name;
                       return (
-                        <li key={skill.name} className="reveal-pop">
+                        <li key={skill.name}>
                           <button
                             type="button"
                             aria-pressed={pressed}
@@ -160,10 +160,7 @@ export function SkillEvidence({
         aria-labelledby="skills-evidence"
         className="flex scroll-mt-24 flex-col gap-4 lg:sticky lg:top-24 lg:self-start"
       >
-        <h2
-          id="skills-evidence"
-          className="reveal-left font-display text-xl font-semibold"
-        >
+        <h2 id="skills-evidence" className="font-display text-xl font-semibold">
           Evidence
         </h2>
         <p role="status" className="text-muted">

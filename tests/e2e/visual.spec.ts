@@ -33,12 +33,21 @@ for (const colorScheme of ["light", "dark"] as const) {
     test.describe(`${width} ${colorScheme}`, () => {
       // Reduced motion turns off chart and slide-in animations.
       test.use({ colorScheme, viewport, reducedMotion: "reduce" });
+      test.beforeEach(async ({ page }) => {
+        await page.addInitScript(
+          (theme) => localStorage.setItem("theme", theme),
+          colorScheme,
+        );
+      });
 
       for (const { name, open } of pages) {
         test(name, async ({ page }) => {
           await open(page);
           await page.waitForLoadState("networkidle");
           await page.evaluate(() => document.fonts.ready);
+          expect(
+            await page.locator("html").evaluate((html) => html.scrollWidth),
+          ).toBeLessThanOrEqual(viewport.width);
           await expect(page).toHaveScreenshot(
             `${name}-${width}-${colorScheme}.png`,
             { fullPage: true, animations: "disabled" },

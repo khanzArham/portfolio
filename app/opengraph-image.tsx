@@ -1,22 +1,22 @@
 import { ImageResponse } from "next/og";
 import { OG_SIZE, OgFrame, ogFonts } from "@/lib/og";
 import { site } from "@/lib/site";
-import { lightTokens as t } from "@/lib/tokens";
+import { darkOgTokens } from "@/lib/tokens";
 
 // Site default share card: name, role and positioning line.
-export const alt = `${site.owner}, ${site.role}`;
+export const alt = `${site.owner}, ${site.role}. ${site.positioning}`;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default async function Image() {
   return new ImageResponse(
-    <OgFrame>
+    <OgFrame theme="dark">
       <div
         style={{
           display: "flex",
-          fontFamily: "JetBrains Mono",
+          fontFamily: "Inter",
           fontSize: 30,
-          color: t.muted,
+          color: darkOgTokens.accent,
         }}
       >
         {site.role}

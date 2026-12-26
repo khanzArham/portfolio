@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CircuitBackground } from "@/components/layout/circuit-background";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { getDossiers } from "@/lib/content/dossiers";
@@ -30,6 +31,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <CircuitBackground />
     </>
   );
 }

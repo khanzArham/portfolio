@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { CaseStamp } from "@/components/dossier/case-stamp";
-import { DossierLinks } from "@/components/dossier/dossier-links";
 import { Tag } from "@/components/ui/tag";
 import { WindowBar } from "@/components/ui/window-bar";
-import type { Dossier, DossierSummary } from "@/lib/content/dossiers";
+import type { DossierSummary } from "@/lib/content/dossiers";
 import { formatPeriod, STATUS_LABELS } from "@/lib/format";
 
 const STATUS_DOT = {
@@ -19,18 +18,9 @@ const MAX_STACK = 6;
 
 /**
  * A dossier as a small terminal window: a title bar with the file path,
- * then the case file. Its title link stretches over the card.
+ * then the case file.
  */
-export function DossierCard({
-  dossier,
-  featured = false,
-  links,
-}: {
-  dossier: DossierSummary;
-  featured?: boolean;
-  links?: Dossier["links"];
-}) {
-  const maxStack = featured ? 5 : MAX_STACK;
+export function DossierCard({ dossier }: { dossier: DossierSummary }) {
   return (
     <article className="reveal relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface-raised transition-colors duration-fast ease-standard hover:border-accent">
       <WindowBar path={`~/projects/${dossier.slug}`} />
@@ -49,7 +39,7 @@ export function DossierCard({
         <h3 className="font-display text-lg font-semibold tracking-tight">
           <Link
             href={`/projects/${dossier.slug}`}
-            className="after:absolute after:inset-0 after:rounded-lg"
+            className="underline decoration-accent/60 underline-offset-4 hover:text-accent"
           >
             {dossier.title}
           </Link>
@@ -57,25 +47,24 @@ export function DossierCard({
         {/* Card columns are too narrow to justify cleanly. */}
         <p className="text-left text-muted">{dossier.summary}</p>
         <div className="flex flex-wrap gap-2 pt-1">
-          {dossier.stack.slice(0, maxStack).map((item) => (
+          {dossier.stack.slice(0, MAX_STACK).map((item) => (
             <Tag key={item} tone="tech">
               {item}
             </Tag>
           ))}
-          {!featured && dossier.stack.length > MAX_STACK && (
+          {dossier.stack.length > MAX_STACK && (
             <Tag>+{dossier.stack.length - MAX_STACK} more</Tag>
           )}
         </div>
         {/* Pinned to the bottom, so cards in a row line up: the challenge
             gets two lines of room whatever its length. */}
         <div className="mt-auto flex flex-col gap-3 pt-2">
-          {!featured && dossier.challenge && (
+          {dossier.challenge && (
             <p className="min-h-10 text-left text-sm">
               <span className="font-mono text-xs text-accent">challenge: </span>
               {dossier.challenge}
             </p>
           )}
-          <DossierLinks links={links} />
           <div className="flex items-center justify-between gap-3 border-t border-line pt-3 font-mono text-xs text-muted">
             <span>
               {dossier.tags.join(" · ")}

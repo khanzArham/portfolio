@@ -155,7 +155,7 @@ export const dossierFrontmatterSchema = z.strictObject({
   status: z.enum(STATUSES),
   role: z
     .strictObject({
-      type: z.enum(["solo", "team"]),
+      type: z.enum(["solo", "team"]).optional(),
       contribution: nonEmpty,
     })
     .optional(),
@@ -177,6 +177,9 @@ export const dossierFrontmatterSchema = z.strictObject({
   performance: z.array(performanceSchema).optional(),
   /** Lower ranks show first. Unranked featured dossiers retain date order. */
   featured: z.union([z.boolean(), z.number().int().positive()]).optional(),
+  featuredDetails: z
+    .strictObject({ problem: nonEmpty, evidence: nonEmpty })
+    .optional(),
   /**
    * Awaiting the owner's facts (e.g. a real failure log). Validated, shown
    * with a banner when CONTENT_FIXTURES=1 (CI and E2E), never published.

@@ -25,7 +25,7 @@ export const defaultOgImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${site.owner}, ${site.role}`,
+  alt: `${site.owner}, ${site.role}. ${site.positioning}`,
 };
 
 /** Unique title, description, canonical URL and social tags per page. */

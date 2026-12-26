@@ -27,10 +27,10 @@ export function Header({ dossiers }: { dossiers: PaletteDossier[] }) {
         aria-hidden="true"
         className="scroll-progress fixed inset-x-0 top-0 z-50 h-0.5 bg-accent"
       />
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-2 px-4 sm:gap-4">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 font-display text-lg font-semibold whitespace-nowrap"
+          className="flex min-w-0 items-center gap-2 font-display text-base font-semibold sm:gap-2.5 sm:text-lg md:shrink-0"
         >
           {/* Decorative: the name next to it is the link text. */}
           {photo ? (
@@ -39,17 +39,17 @@ export function Header({ dossiers }: { dossiers: PaletteDossier[] }) {
               alt=""
               width={32}
               height={32}
-              className="size-8 rounded-full border border-line object-cover"
+              className="size-8 shrink-0 rounded-full border border-line object-cover"
             />
           ) : (
             <span
               aria-hidden="true"
-              className="inline-flex size-8 items-center justify-center rounded-full border border-accent/40 bg-accent/10 font-mono text-xs font-medium text-accent"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 font-mono text-xs font-medium text-accent"
             >
               {initials}
             </span>
           )}
-          {site.owner}
+          <span className="truncate">{site.owner}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -64,7 +64,7 @@ export function Header({ dossiers }: { dossiers: PaletteDossier[] }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <PaletteLauncher dossiers={dossiers} />
           <ThemeToggle />
           {resume && (

@@ -5,9 +5,12 @@ title: CareerSyncAI
 summary: Résumé upload, Gemini API integration for profile extraction, an editable candidate profile, and ranked job matches. Local test used a mock AI provider.
 status: in-progress
 featured: 1
+featuredDetails:
+  problem: Candidates need to turn résumé details into an editable profile before ranking relevant jobs.
+  evidence: The team tested upload, mock extraction, profile editing, and ranking locally with a synthetic résumé and seeded jobs.
 role:
   type: team
-  contribution: Final-year project. I implemented JWT authentication in FastAPI and tested the login API locally.
+  contribution: I implemented JWT login in FastAPI and tested the login REST endpoint locally.
 period:
   start: 2026
   end: present
@@ -18,8 +21,8 @@ plannedStack: [Google Gemini API, LangChain, CrewAI, PostgreSQL, Pydantic]
 links:
   demo:
     href: https://career-sync-ai-fyp.vercel.app/
-    label: Public frontend preview
-    note: The backend runs locally. The public preview shows the interface only.
+    label: Frontend Preview
+    note: The backend and candidate workflow run locally. The preview shows the interface only.
 ---
 
 ## Brief
@@ -41,7 +44,7 @@ We tested the end-to-end workflow locally in Docker Compose with a synthetic ré
 
 ### My contribution
 
-I implemented JWT authentication in FastAPI and tested the login API locally.
+I implemented JWT login in FastAPI and tested the login REST endpoint locally.
 
 ## Outcome
 

@@ -1,8 +1,8 @@
 import type { DossierFrontmatter } from "@/lib/content/schemas";
 
 const LINK_LABELS = {
-  demo: "Live demo",
-  github: "GitHub",
+  demo: "Live Demo",
+  github: "Source Code",
   behance: "Behance",
   writeup: "Write-up",
 } as const;
@@ -31,11 +31,14 @@ export function DossierLinks({
           <li key={key}>
             <a
               href={href}
-              className="relative z-10 underline underline-offset-4"
+              className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline underline-offset-4"
             >
               {label}
+              <span aria-hidden="true">↗</span>
             </a>
-            {note && <p className="mt-1 text-left text-muted">{note}</p>}
+            {note && (
+              <p className="text-left leading-relaxed text-muted">{note}</p>
+            )}
           </li>
         );
       })}

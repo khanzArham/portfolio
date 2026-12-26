@@ -3,7 +3,7 @@ import path from "node:path";
 import type { ReactNode } from "react";
 import type { Dossier } from "@/lib/content/dossiers";
 import { site } from "@/lib/site";
-import { lightTokens as t } from "@/lib/tokens";
+import { darkOgTokens, lightTokens } from "@/lib/tokens";
 
 // Shared pieces for the next/og share images (1200 x 630, plan §6.3).
 // next/og renders flexbox-only inline styles, not Tailwind classes.
@@ -68,16 +68,19 @@ export async function ogFonts() {
 
 const domain = new URL(site.url).host;
 
-/** Paper card with the owner in the top bar and the domain at the bottom. */
+/** Share card with the owner in the top bar and the domain at the bottom. */
 export function OgFrame({
   stamp,
   children,
   footer,
+  theme = "light",
 }: {
   stamp?: string;
   children: ReactNode;
   footer?: ReactNode;
+  theme?: "light" | "dark";
 }) {
+  const themeTokens = theme === "dark" ? darkOgTokens : lightTokens;
   return (
     <div
       style={{
@@ -87,10 +90,10 @@ export function OgFrame({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        backgroundColor: t.paper,
-        color: t.ink,
+        backgroundColor: themeTokens.paper,
+        color: themeTokens.ink,
         fontFamily: "Inter",
-        borderTop: `12px solid ${t.accent}`,
+        borderTop: `12px solid ${themeTokens.accent}`,
       }}
     >
       <div
@@ -106,8 +109,8 @@ export function OgFrame({
           <div
             style={{
               display: "flex",
-              backgroundColor: t.accent,
-              color: t["on-accent"],
+              backgroundColor: themeTokens.accent,
+              color: themeTokens["on-accent"],
               padding: "6px 16px",
               borderRadius: 6,
               fontSize: 30,
@@ -118,7 +121,13 @@ export function OgFrame({
         ) : (
           <div style={{ display: "flex" }} />
         )}
-        <div style={{ display: "flex", color: t.muted, letterSpacing: 2 }}>
+        <div
+          style={{
+            display: "flex",
+            color: themeTokens.muted,
+            letterSpacing: 2,
+          }}
+        >
           {site.owner.toUpperCase()}
         </div>
       </div>
@@ -135,7 +144,7 @@ export function OgFrame({
           gap: 24,
           fontFamily: "JetBrains Mono",
           fontSize: 22,
-          color: t.muted,
+          color: themeTokens.muted,
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
@@ -152,7 +161,7 @@ export function OgTag({ children }: { children: ReactNode }) {
     <div
       style={{
         display: "flex",
-        border: `2px solid ${t.muted}`,
+        border: `2px solid ${lightTokens.muted}`,
         borderRadius: 6,
         padding: "4px 12px",
       }}
