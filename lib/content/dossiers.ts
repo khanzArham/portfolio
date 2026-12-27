@@ -19,7 +19,7 @@ export const MAX_EVAL_BYTES = 50 * 1024;
 export type Dossier = DossierFrontmatter & {
   sections: Required<Pick<Sections, "brief" | "method" | "outcome">> &
     // The failure log is optional only while a project is in progress.
-    Pick<Sections, "data" | "failureLog">;
+    Pick<Sections, "data" | "technicalEvidence" | "failureLog">;
   evaluation?: Evaluation;
   isAiProject: boolean;
 };

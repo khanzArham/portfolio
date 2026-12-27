@@ -1,0 +1,73 @@
+---
+slug: developer-portfolio
+caseNumber: CASE-006
+title: Developer Portfolio — Recruiter-First Web Application
+summary: A Next.js portfolio that connects project case studies, searchable skills evidence and a server-validated contact form.
+status: shipped
+role:
+  contribution: I shaped the recruiter experience and maintained the portfolio with help from Claude Code and OpenAI Codex.
+period:
+  start: 2026-10
+  end: present
+updated: 2026-12-26
+tags: [Web, Backend]
+stack: [Next.js, TypeScript, React, Tailwind CSS, GitHub, Vercel, Claude Code]
+links:
+  github: https://github.com/khanzArham/portfolio
+  demo: https://portfolio-khanzarham.vercel.app/
+  writeup:
+    href: https://github.com/khanzArham/portfolio/pull/9
+    label: Engineering Evidence
+---
+
+## Brief
+
+Recruiters need to find relevant work, understand an individual contribution, and inspect the evidence quickly. I organized the site around a short homepage, searchable project case studies, and skill labels that lead to supporting work or roles.
+
+<EvidenceScreenshot
+  src="/evidence/developer-portfolio/home.png"
+  alt="Portfolio homepage showing the role, stack, résumé link, Journey timeline and featured project cards"
+  width={1280}
+  height={900}
+  caption="Local desktop capture of the recruiter homepage in dark mode."
+/>
+
+## Method
+
+### Architecture and implementation
+
+- **Routing and design.** Next.js App Router and TypeScript provide the route and component structure. The responsive UI uses shared Tailwind tokens and a dark-first theme with a saved light-mode preference.
+- **Structured content.** Validated MDX frontmatter provides project metadata, links, and stack evidence. Shared case-study sections appear as desktop tabs or mobile accordions. Work supports shareable category filters.
+- **Search.** The keyboard-accessible command palette provides keyword lookup. Work can optionally load a browser-side semantic index. Search queries are processed in the browser.
+- **Contact.** A Server Action checks submissions against a shared Zod schema. Field errors are linked to their inputs, and invalid submissions move focus to the first field that needs attention. The server applies rate limiting before delivery, and automated checks use dry-run services.
+- **Deployment and testing.** Vercel hosts the site. GitHub Actions runs formatting, lint, TypeScript, content validation, unit tests and browser checks. Lighthouse checks the preview against defined budgets.
+
+### Engineering decisions
+
+Keep project content separate from presentation so a new dossier can appear in Work, search and Skills Evidence through its metadata. Keep keyword search available without downloading the optional semantic model. Use keyboard-accessible controls and persist the theme selection for returning visitors.
+
+### AI-assisted development
+
+Claude Code assisted with the contact form, as recorded in [PR #9](https://github.com/khanzArham/portfolio/pull/9). OpenAI Codex assisted with later homepage and case-study changes and local verification. I provided project facts and directed design and content decisions. The linked code and checks show the resulting work.
+
+## Failure Log
+
+### Skills page missed its loading budget
+
+An earlier Vercel preview reported a 2.87-second largest contentful paint on Skills against a 2.5-second budget. The fix removed entrance animations from the Skills controls, used a system font for the heading and deferred the circuit glow until pointer interaction. The next verified preview passed the existing assertions across all seven audited pages.
+
+[Failing preview run](https://github.com/khanzArham/portfolio/actions/runs/51923900117) · [Passing preview run](https://github.com/khanzArham/portfolio/actions/runs/51925785249)
+
+## Outcome
+
+The portfolio connects the homepage to case studies, skills to supporting work, and keyboard search to relevant pages. The reviewed contact form PR records tests for invalid submissions, delivery failures, and rate limiting. The screenshot shows the local validation state after submitting an empty form.
+
+<EvidenceScreenshot
+  src="/evidence/developer-portfolio/contact-validation.png"
+  alt="Contact form with inline validation errors and focus on the first invalid field"
+  width={1280}
+  height={900}
+  caption="Local browser capture after submitting an empty form with dry-run services enabled."
+/>
+
+[Contact implementation and review](https://github.com/khanzArham/portfolio/pull/9) · [Portfolio refresh PR](https://github.com/khanzArham/portfolio/pull/28)

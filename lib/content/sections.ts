@@ -4,6 +4,7 @@ export const SECTIONS = {
   Brief: "brief",
   Data: "data",
   Method: "method",
+  "Technical Evidence": "technicalEvidence",
   "Failure Log": "failureLog",
   Outcome: "outcome",
 } as const;

@@ -1,7 +1,35 @@
+import Image from "next/image";
+import { CandidateWorkflow } from "@/components/dossier/candidate-workflow";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 
 // Section bodies sit under an h2, so MDX headings start at h3.
 export const mdxComponents: MDXComponents = {
+  CandidateWorkflow,
+  EvidenceScreenshot: ({
+    src,
+    alt,
+    width,
+    height,
+    caption,
+  }: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption: string;
+  }) => (
+    <figure className="mt-5">
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        unoptimized
+        className="h-auto w-full rounded-lg border border-line"
+      />
+      <figcaption className="mt-2 text-sm text-muted">{caption}</figcaption>
+    </figure>
+  ),
   h3: (props) => (
     <h3
       className="mt-8 font-display text-xl font-semibold first:mt-0"

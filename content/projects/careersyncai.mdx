@@ -21,8 +21,8 @@ plannedStack: [Google Gemini API, LangChain, CrewAI, PostgreSQL, Pydantic]
 links:
   demo:
     href: https://career-sync-ai-fyp.vercel.app/
-    label: Frontend Preview
-    note: The backend and candidate workflow run locally. The preview shows the interface only.
+    label: Frontend Preview — backend runs locally
+    note: The backend and candidate workflow run locally. The public preview shows landing, sign-up, and sign-in screens only.
 ---
 
 ## Brief
@@ -42,9 +42,45 @@ CareerSyncAI is an **in-progress final-year team project** that helps candidates
 
 We tested the end-to-end workflow locally in Docker Compose with a synthetic résumé and four seeded jobs. A mock AI provider supplied the extraction in place of Gemini. Live Gemini API calls remain unverified.
 
+## Technical Evidence
+
 ### My contribution
 
-I implemented JWT login in FastAPI and tested the login REST endpoint locally.
+I implemented FastAPI JWT authentication and tested the login REST API locally. The local backend and demo verification both show the sign-in flow using **POST /auth/login**.
+
+- **Valid test-account details:** The local demo opens the authenticated candidate workspace.
+- **Invalid test-account details:** The login is rejected and the candidate sees a sign-in error.
+
+### Team workflow and test evidence
+
+<CandidateWorkflow />
+
+The team verified upload, background extraction, profile correction and saving, and ranked results in Docker Compose. The run used a synthetic résumé, a mock extraction provider and four seeded jobs. Live Gemini API execution remains unverified.
+
+<EvidenceScreenshot
+  src="/evidence/careersyncai/profile.png"
+  alt="Saved synthetic candidate profile showing skills, education and experience"
+  width={836}
+  height={451}
+  caption="Saved profile after editing synthetic candidate data in the local mock-provider demo."
+/>
+
+<EvidenceScreenshot
+  src="/evidence/careersyncai/ranked-jobs.png"
+  alt="Four seeded roles ordered by match score in the local CareerSyncAI demo"
+  width={1180}
+  height={950}
+  caption="Four seeded roles ranked against the reviewed profile. Scores are from the local demo fixture."
+/>
+
+### Local demo recording checklist (75 seconds)
+
+1. **0–15 seconds.** With mock extraction enabled, show a rejected sign-in and then a successful sign-in with a synthetic test account. Keep credential entry off camera.
+2. **15–35 seconds.** Upload the synthetic résumé and show background processing reach the review state.
+3. **35–55 seconds.** Correct a skill or another profile detail and save the profile.
+4. **55–75 seconds.** Show the four ranked jobs. End with “Local Docker Compose demo · mock extraction · seeded jobs.”
+
+Keep tokens, request headers, credentials and real applicant data outside the capture.
 
 ## Outcome
 
