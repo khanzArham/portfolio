@@ -131,6 +131,18 @@ for (const [width, height] of [
         const box = await link.boundingBox();
         expect(box!.y + box!.height).toBeLessThanOrEqual(height);
       }
+      await expect(
+        hero
+          .getByRole("list", { name: "Core technology stack" })
+          .getByRole("listitem"),
+      ).toHaveText([
+        "Python",
+        "FastAPI",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "SQL",
+      ]);
       const featured = page.getByRole("region", { name: "Featured Work" });
       const headings = featured.getByRole("heading", { level: 3 });
       await expect(headings).toHaveCount(3);
@@ -142,7 +154,7 @@ for (const [width, height] of [
         await expect(headings.nth(index)).toHaveAccessibleName(title);
       }
       const preview = featured.getByRole("link", {
-        name: "Frontend Preview",
+        name: "Frontend Preview — backend runs locally",
       });
       await expect(preview).toHaveAttribute(
         "href",
@@ -221,7 +233,52 @@ for (const [width, height] of [
       await expect(
         page.getByText(/Live Gemini API calls remain unverified/),
       ).toBeVisible();
-      await expect(page.getByText(/^I implemented JWT login/)).toBeVisible();
+      const technicalEvidence = page.getByRole(width < 768 ? "button" : "tab", {
+        name: "Technical Evidence",
+      });
+      if (width < 768) {
+        await technicalEvidence.focus();
+        await page.keyboard.press("Enter");
+      } else {
+        await method.focus();
+        await page.keyboard.press("ArrowRight");
+        await expect(technicalEvidence).toBeFocused();
+      }
+      await expect(
+        page.getByText(/^I implemented FastAPI JWT authentication/),
+      ).toBeVisible();
+      await expect(page.getByText("Local candidate workflow")).toBeVisible();
+      await expect(
+        page.getByText(/Live Gemini API execution remains unverified/),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("img", {
+          name: "Four seeded roles ordered by match score in the local CareerSyncAI demo",
+        }),
+      ).toBeVisible();
+
+      await page.goto("/projects/developer-portfolio");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        /Developer Portfolio/,
+      );
+      await expect(
+        page.getByRole("link", { name: "Source Code", exact: true }),
+      ).toHaveAttribute("href", "https://github.com/khanzArham/portfolio");
+      await expect(
+        page.getByRole("link", { name: "Live Demo" }),
+      ).toHaveAttribute("href", "https://portfolio-khanzarham.vercel.app/");
+      await expect(
+        page.getByRole("link", { name: "Engineering Evidence" }),
+      ).toHaveAttribute(
+        "href",
+        "https://github.com/khanzArham/portfolio/pull/9",
+      );
+      await expect(
+        page.getByRole("img", { name: /Portfolio homepage/ }),
+      ).toBeVisible();
+      expect(
+        await page.locator("html").evaluate((html) => html.scrollWidth),
+      ).toBeLessThanOrEqual(width);
 
       await page.goto("/projects");
       const careerCard = page.getByRole("article").filter({

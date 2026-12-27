@@ -11,6 +11,10 @@ export function stripMarkdown(markdown: string) {
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/`([^`]*)`/g, "$1")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(
+      /^\s*<(?:EvidenceScreenshot|CandidateWorkflow)\b[^<>]*\/>\s*$/gm,
+      " ",
+    )
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/[*_>~]/g, "")
     .replace(/^\s*[-+]\s+/gm, "")
@@ -22,6 +26,7 @@ const SECTION_TITLES = {
   brief: "Brief",
   data: "Data",
   method: "Method",
+  technicalEvidence: "Technical Evidence",
   failureLog: "Failure Log",
   outcome: "Outcome",
 } as const;

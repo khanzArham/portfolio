@@ -28,6 +28,7 @@ const categories = [
     id: "backend",
     label: "Backend",
     matches: (dossier: DossierSummary) =>
+      dossier.tags.includes("Backend") ||
       dossier.stack.some((item) =>
         ["FastAPI", "Firebase", "MySQL"].includes(item),
       ),
@@ -54,9 +55,11 @@ export function ProjectFilter({ dossiers }: { dossiers: DossierSummary[] }) {
     category?.id ??
     (tag === "Web"
       ? "web"
-      : tag && AI_TAGS.includes(tag)
-        ? "ai-data"
-        : undefined);
+      : tag === "Backend"
+        ? "backend"
+        : tag && AI_TAGS.includes(tag)
+          ? "ai-data"
+          : undefined);
   const visible = category
     ? dossiers.filter(category.matches)
     : tag

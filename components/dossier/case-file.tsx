@@ -42,6 +42,15 @@ export function CaseFile({ dossier }: { dossier: Dossier }) {
       title: "Method",
       content: <MdxBody source={sections.method} />,
     },
+    ...(sections.technicalEvidence
+      ? [
+          {
+            id: "technical-evidence",
+            title: "Technical Evidence",
+            content: <MdxBody source={sections.technicalEvidence} />,
+          },
+        ]
+      : []),
     ...(evaluation
       ? [
           {
